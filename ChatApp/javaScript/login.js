@@ -38,6 +38,8 @@
 
     // Formulario, aviso de error y botón de enviar (ids y estructura de login.html).
     const form = document.getElementById("form-login");
+    // Si esta página no tiene el formulario de login, no hay nada que hacer.
+    if (!form) return;
     const error = document.getElementById("login-error");
     const boton = form.querySelector("button[type=submit]");
 
@@ -71,8 +73,16 @@
                 body: armarBody(usuario, form.clave.value),
             });
 
+            const datosSesion = leerRespuesta(resp, usuario);
+
+            // Sin token no hay sesión real: todas las solicitudes siguientes darían 401.
+            // Si pasa esto, el backend usa otro nombre de campo: ajustar leerRespuesta().
+            if (!datosSesion.token) {
+                throw new Error("El servidor no devolvió un token de sesión.");
+            }
+
             // Guarda token y usuario (sesion.js) y va al inicio.
-            Sesion.guardarSesion(leerRespuesta(resp, usuario));
+            Sesion.guardarSesion(datosSesion);
             Sesion.irAInicio();
         } catch (err) {
             // api.js ya entrega un mensaje claro: credenciales inválidas,
