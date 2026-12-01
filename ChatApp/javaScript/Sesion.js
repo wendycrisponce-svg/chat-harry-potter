@@ -122,10 +122,12 @@
     // SESIÓN
     // =============================================
 
-    // Indica si hay una sesión activa: existe el token de api.js
-    // o hay datos de usuario guardados. Devuelve true o false.
+    // Indica si hay una sesión activa: existe el token de api.js. Devuelve true o false.
+    // Solo se mira el token (no los datos del usuario): cuando api.js recibe un 401
+    // borra el token pero NO el usuario; si se mirara el usuario, login e index
+    // se redirigirían entre sí en un bucle infinito.
     function haySesion() {
-        return !!(localStorage.getItem(CLAVE_TOKEN) || leer(CLAVE_USUARIO));
+        return !!localStorage.getItem(CLAVE_TOKEN);
     }
 
     // Devuelve los datos del usuario logueado (o null si no hay).
@@ -144,9 +146,22 @@
         if (datos.usuario) {
             escribir(CLAVE_USUARIO, datos.usuario);
             // Si todavía no hay un perfil guardado, crea uno inicial con los datos del usuario.
-            // Si ya existe, no lo pisa (se conservan los cambios hechos por el usuario).
-            if (!leer(CLAVE_PERFIL)) {
-                escribir(CLAVE_PERFIL, crearPerfil(datos.usuario));
+            // Si ya existe del mismo usuario, no lo pisa (se conservan los cambios hechos).
+            // Si el backend devuelve _id y es distinto al del perfil guardado, es otra cuenta:
+            // se reemplaza para no mostrar el perfil de la persona anterior.
+            const perfilGuardado = leer(CLAVE_PERFIL);
+            const esOtroUsuario = !!(
+                perfilGuardado && datos.usuario._id && perfilGuardado._id !== datos.usuario._id
+            );
+            if (!perfilGuardado || esOtroUsuario) {
+                escribir(CLAVE_PERFIL,
+                    crearPerfil({
+                        ...datos.usuario,
+                        nombre: "Paloma Marlowe 🪄",
+                        descripcion: "Hola, soy nueva. Si tardo en responder es que estoy buscando el aula. Las escaleras no paran de moverse...💫",
+                        fotoUrl:"ChatApp/assets/foto-perfil-paloma.jpg"
+                    })
+                );
             }
         }
     }

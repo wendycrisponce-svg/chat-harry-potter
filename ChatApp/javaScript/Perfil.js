@@ -18,6 +18,9 @@
     const guardado = document.getElementById("perfil-guardado");  // mensaje debajo del botón
     const inputFoto = document.getElementById("perfil-foto");     // input de archivo oculto
 
+    // Botón de guardar: se deshabilita mientras se espera la respuesta (evita doble envío).
+    const botonGuardar = form.querySelector("button[type=submit]");
+
     // Guarda el SVG de la silueta que viene en el HTML, para volver a ponerlo si no hay foto.
     const siluetaPorDefecto = avatar.innerHTML;
 
@@ -35,9 +38,14 @@
             // resolverFoto() (utils.js) acepta URL absoluta, ruta del backend o data:.
             // La clase .avatar-perfil del CSS ya tiene background-size: cover.
             avatar.style.backgroundImage = `url("${resolverFoto(fotoActual)}")`;
+            // Se fija desde JS para no depender de que el CSS lo tenga definido.
+            avatar.style.backgroundSize = "cover";
+            avatar.style.backgroundPosition = "center";
             avatar.innerHTML = ""; // quita la silueta
-         } else {
+        } else {
             avatar.style.backgroundImage = "";
+            avatar.style.backgroundSize = "";
+            avatar.style.backgroundPosition = "";
             avatar.innerHTML = siluetaPorDefecto;
         }
     }
@@ -84,12 +92,21 @@
                     const lado = 256;
                     const canvas = document.createElement("canvas");
                     canvas.width = canvas.height = lado;
+                    const ctx = canvas.getContext("2d");
+
+                    // Fondo blanco: JPEG no tiene transparencia y un PNG transparente saldría negro.
+                    ctx.fillStyle = "#fff";
+                    ctx.fillRect(0, 0, lado, lado);
+
+                    // naturalWidth/naturalHeight son las medidas reales de la imagen.
+                    const ancho = img.naturalWidth;
+                    const alto = img.naturalHeight;
 
                     // Recorta un cuadrado centrado y lo dibuja a 256x256.
-                    const min = Math.min(img.width, img.height);
-                    canvas.getContext("2d").drawImage(
+                    const min = Math.min(ancho, alto);
+                    ctx.drawImage(
                         img,
-                        (img.width - min) / 2, (img.height - min) / 2, min, min,
+                        (ancho - min) / 2, (alto - min) / 2, min, min,
                         0, 0, lado, lado,
                     );
 
@@ -105,11 +122,23 @@
     // Cuando el usuario elige una foto (botón de la cámara), la reduce y la muestra.
     // Todavía no se guarda: se guarda al enviar el formulario.
     inputFoto.addEventListener("change", async function () {
-        if (!inputFoto.files[0]) return;
+        const archivo = inputFoto.files[0];
+        if (!archivo) return;
+
+        // Solo se aceptan imágenes (el atributo accept del HTML es solo una sugerencia).
+        if (!archivo.type.startsWith("image/")) {
+            mensaje("El archivo tiene que ser una imagen.", true);
+            inputFoto.value = "";
+            return;
+        }
+
         try {
-            pintarAvatar(await reducirImagen(inputFoto.files[0]));
-         } catch (e) {
+            pintarAvatar(await reducirImagen(archivo));
+        } catch (e) {
             mensaje("No se pudo leer la imagen.", true);
+        } finally {
+            // Permite volver a elegir el mismo archivo (si no, "change" no se dispara).
+            inputFoto.value = "";
         }
     });
 
@@ -126,6 +155,7 @@
         form.classList.add("was-validated");
         if (!form.checkValidity()) return;
 
+        botonGuardar.disabled = true;
         try {
             // Sesion.guardarPerfil valida, envía a la API si hay endpoint y guarda localmente.
             const perfil = await Sesion.guardarPerfil({
@@ -139,8 +169,10 @@
             // Vuelve a mostrar los datos ya limpios y validados (por ejemplo, textos recortados).
             pintarFormulario(perfil);
             mensaje("Cambios guardados", false);
-         } catch (err) {
+        } catch (err) {
             mensaje(err.message, true);
+        } finally {
+            botonGuardar.disabled = false;
         }
     });
 
@@ -150,5 +182,9 @@
 
     // Al abrir la página, obtiene el perfil (del servidor si hay endpoint, o el local)
     // y completa el formulario.
-    Sesion.cargarPerfil().then(pintarFormulario);
+    Sesion.cargarPerfil()
+        .then(pintarFormulario)
+        .catch(function () {
+            mensaje("No se pudo cargar el perfil.", true);
+        });
 })();
