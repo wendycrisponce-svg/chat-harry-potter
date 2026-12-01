@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const Contacto = require('../models/Contacto');
+const Contacto = require('../models/contacto');
 
 
 function obtenerModeloMensaje() {

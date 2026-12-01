@@ -1,7 +1,7 @@
 const path = require('path');
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
-const Contacto = require('../models/Contacto');
+const Contacto = require('../models/contacto');
 
 
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
