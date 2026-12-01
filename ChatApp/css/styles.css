@@ -15,7 +15,7 @@
 
 
 /* 1) PALETA BASE: variables de Bootstrap. Cada color va con su versión -rgb
-      (la usan las utilidades bg-opacity-*), así que se cambian de a pares. */
+    (la usan las utilidades bg-opacity-*), así que se cambian de a pares. */
 [data-bs-theme="dark"] {
     --bs-body-bg: #03041a;
     --bs-body-bg-rgb: 3, 4, 26;
@@ -57,20 +57,70 @@
 }
 
 /* Gryffindor */
-[data-tema="harry"]    { --pj-burbuja: #6E1520; --pj-header: #4A0E15; --pj-acento: #D3A625; --pj-sobre-acento: #1A1405; --pj-fuente: 'Cinzel', 'Nunito', serif; }
-[data-tema="hermione"] { --pj-burbuja: #8A2A3C; --pj-header: #5E1B29; --pj-acento: #E6C47A; --pj-sobre-acento: #1A1405; --pj-fuente: 'Cormorant Garamond', 'Nunito', serif; }
-[data-tema="hagrid"]   { --pj-burbuja: #4F2C20; --pj-header: #331C14; --pj-acento: #B07A45; --pj-sobre-acento: #1A1008; --pj-fuente: 'Fredoka', 'Nunito', sans-serif; }
+[data-tema="harry"] {
+    --pj-burbuja: #6E1520;
+    --pj-header: #4A0E15;
+    --pj-acento: #D3A625;
+    --pj-sobre-acento: #1A1405;
+    --pj-fuente: 'Cinzel', 'Nunito', serif;
+}
+[data-tema="hermione"] {
+    --pj-burbuja: #8A2A3C;
+    --pj-header: #5E1B29;
+    --pj-acento: #E6C47A;
+    --pj-sobre-acento: #1A1405;
+    --pj-fuente: 'Cormorant Garamond', 'Nunito', serif;
+}
+[data-tema="hagrid"] {
+    --pj-burbuja: #4F2C20;
+    --pj-header: #331C14;
+    --pj-acento: #B07A45;
+    --pj-sobre-acento: #1A1008;
+    --pj-fuente: 'Fredoka', 'Nunito', sans-serif;
+}
 
 /* Slytherin */
-[data-tema="draco"]     { --pj-burbuja: #1F5236; --pj-header: #133423; --pj-acento: #C3CBD6; --pj-sobre-acento: #10141A; --pj-fuente: 'Marcellus', 'Nunito', serif; }
-[data-tema="snape"]     { --pj-burbuja: #17302A; --pj-header: #0F211C; --pj-acento: #5F9A80; --pj-sobre-acento: #07110D; --pj-fuente: 'IM Fell English', 'Nunito', serif; }
-[data-tema="voldemort"] { --pj-burbuja: #121F1B; --pj-header: #0B1411; --pj-acento: #8ED06B; --pj-sobre-acento: #0A1306; --pj-borde: #2C4A3F; --pj-fuente: 'Pirata One', 'Nunito', serif; }
+[data-tema="draco"] {
+    --pj-burbuja: #1F5236;
+    --pj-header: #133423;
+    --pj-acento: #C3CBD6;
+    --pj-sobre-acento: #10141A;
+    --pj-fuente: 'Marcellus', 'Nunito', serif;
+}
+[data-tema="snape"] {
+    --pj-burbuja: #17302A;
+    --pj-header: #0F211C;
+    --pj-acento: #5F9A80;
+    --pj-sobre-acento: #07110D;
+    --pj-fuente: 'IM Fell English', 'Nunito', serif;
+}
+[data-tema="voldemort"] {
+    --pj-burbuja: #121F1B;
+    --pj-header: #0B1411;
+    --pj-acento: #8ED06B;
+    --pj-sobre-acento: #0A1306;
+    --pj-borde: #2C4A3F;
+    --pj-fuente: 'Pirata One', 'Nunito', serif;
+}
 
 /* Ravenclaw */
-[data-tema="luna"] { --pj-burbuja: #1F3A78; --pj-header: #142654; --pj-acento: #B8864B; --pj-sobre-acento: #1A1208; --pj-fuente: 'Cormorant Garamond', 'Nunito', serif; --pj-fuente-estilo: italic; }
+[data-tema="luna"] {
+    --pj-burbuja: #1F3A78;
+    --pj-header: #142654;
+    --pj-acento: #B8864B;
+    --pj-sobre-acento: #1A1208;
+    --pj-fuente: 'Cormorant Garamond', 'Nunito', serif;
+    --pj-fuente-estilo: italic;
+}
 
 /* Hufflepuff */
-[data-tema="tonks"] { --pj-burbuja: #3B322B; --pj-header: #2A231E; --pj-acento: #ECB939; --pj-sobre-acento: #1A1405; --pj-fuente: 'Baloo 2', 'Nunito', sans-serif; }
+[data-tema="tonks"] {
+    --pj-burbuja: #3B322B;
+    --pj-header: #2A231E;
+    --pj-acento: #ECB939;
+    --pj-sobre-acento: #1A1405;
+    --pj-fuente: 'Baloo 2', 'Nunito', sans-serif;
+}
 
 
 /* 3) AJUSTES A BOOTSTRAP: lo que las variables de arriba no resuelven */
@@ -82,7 +132,7 @@
 }
 
 /* Botón del color del personaje: variante propia armada solo con las
-   variables de .btn (la forma que documenta Bootstrap) */
+    variables de .btn (la forma que documenta Bootstrap) */
 .btn-acento {
     --bs-btn-color: var(--pj-sobre-acento);
     --bs-btn-bg: var(--pj-acento);
@@ -99,14 +149,14 @@
     /* Dorado más saturado: luz cálida arriba, sombra ámbar oscura abajo */
     background-image: linear-gradient(180deg, rgba(255, 220, 90, 0.25) 0%, rgba(140, 90, 0, 0.28) 100%);
     --bs-btn-box-shadow: 0 0 20px color-mix(in srgb, var(--pj-acento) 65%, transparent),
-                         inset 0 1px 1px rgba(255, 235, 150, 0.55);
+        inset 0 1px 1px rgba(255, 235, 150, 0.55);
     --bs-btn-active-shadow: 0 0 14px color-mix(in srgb, var(--pj-acento) 60%, transparent);
     transition: all 0.25s ease;
 }
 
 .btn-acento:hover {
     box-shadow: 0 0 28px color-mix(in srgb, var(--pj-acento) 85%, transparent),
-                inset 0 1px 1px rgba(255, 240, 170, 0.75);
+        inset 0 1px 1px rgba(255, 240, 170, 0.75);
     transform: translateY(-1px);
 }
 
@@ -115,7 +165,7 @@
 }
 
 /* Opciones de estado del perfil: son .btn.btn-outline-secondary; acá las
-   variables para la paleta y el puntito de color */
+    variables para la paleta y el puntito de color */
 .btn-estado {
     --bs-btn-color: var(--bs-body-color);
     --bs-btn-border-color: var(--bs-border-color);
@@ -192,9 +242,9 @@
         radial-gradient(ellipse 85% 45% at 50% -8%, var(--brillo), transparent 70%),
         radial-gradient(ellipse 60% 35% at 95% 108%, var(--brillo), transparent 70%),
         linear-gradient(180deg,
-        color-mix(in srgb, var(--bs-body-bg) 94%, white) 0%,
-        var(--bs-body-bg) 45%,
-        color-mix(in srgb, var(--bs-body-bg) 70%, black) 100%);
+            color-mix(in srgb, var(--bs-body-bg) 94%, white) 0%,
+            var(--bs-body-bg) 45%,
+            color-mix(in srgb, var(--bs-body-bg) 70%, black) 100%);
 }
 
 /* WENDY: hace que las estrellas y la niebla tomen el acento del personaje */
@@ -205,7 +255,7 @@
 }
 
 /* El elemento es más grande que la pantalla y se desplaza justo un "mosaico"
-   (220px / 340px): por eso el loop es continuo, sin saltos. */
+    (220px / 340px): por eso el loop es continuo, sin saltos. */
 .estrellas {
     position: absolute;
     inset: -220px;
@@ -281,9 +331,9 @@
 
 
 /* 6) ESTRUCTURA Y VIDRIO
-   Colores, bordes, sombras y capas salen de clases de Bootstrap en el HTML
-   (bg-body-tertiary bg-opacity-75, border-bottom, shadow-sm, position-relative z-2).
-   Acá solo lo que Bootstrap no tiene: el blur y el tamaño del chat. */
+    Colores, bordes, sombras y capas salen de clases de Bootstrap en el HTML
+    (bg-body-tertiary bg-opacity-75, border-bottom, shadow-sm, position-relative z-2).
+    Acá solo lo que Bootstrap no tiene: el blur y el tamaño del chat. */
 .chat {
     max-width: 720px;
     height: 100vh;
@@ -333,7 +383,7 @@
 .avatar-perfil { width: 96px; height: 96px; background-size: cover; background-position: center; }
 
 /* Botón redondo con ícono: cámara del perfil y reacciones / eliminar del chat.
-   Se usa junto a "btn rounded-circle p-0" (el tamaño fijo no existe en Bootstrap) */
+    Se usa junto a "btn rounded-circle p-0" (el tamaño fijo no existe en Bootstrap) */
 .btn-icono {
     width: 2.5rem;
     height: 2.5rem;
@@ -357,14 +407,14 @@
 }
 
 /* WENDY: además de position-absolute bottom-0 end-0 rounded-circle, el punto lleva border border-2
-   en el HTML (el color del borde sale de --bs-border-color, que se redefine acá) */
+    en el HTML (el color del borde sale de --bs-border-color, que se redefine acá) */
 
 .chat-header .estado-punto { --estado-borde: var(--pj-header); }
 
 
 /* 8) LISTA DE CONTACTOS (index.html)
-Cada fila lleva una línea fija con el acento de su personaje (la misma del
-aro del avatar); al pasar el mouse se ensancha y la fila toma un tinte suave. */
+    Cada fila lleva una línea fija con el acento de su personaje (la misma del
+    aro del avatar); al pasar el mouse se ensancha y la fila toma un tinte suave. */
 .contacto {
     --bs-list-group-action-hover-bg: color-mix(in srgb, var(--pj-acento) 9%, transparent);
     box-shadow: inset 3px 0 0 var(--pj-acento);
@@ -401,10 +451,10 @@ aro del avatar); al pasar el mouse se ensancha y la fila toma un tinte suave. */
 
 
 /* 9) CHAT: BURBUJAS, MENSAJES Y ACCIONES
-        Padding, texto largo y sombra salen de px-3 py-2 text-break shadow-sm.
-        Estructura en <template id="tpl-mensaje"> de conversacion.html
-        WENDY: lo que no está acá lo resuelven utilidades de Bootstrap en el HTML
-        (están anotadas en cada bloque). */
+    Padding, texto largo y sombra salen de px-3 py-2 text-break shadow-sm.
+    Estructura en <template id="tpl-mensaje"> de conversacion.html
+    WENDY: lo que no está acá lo resuelven utilidades de Bootstrap en el HTML
+    (están anotadas en cada bloque). */
 .burbuja {
     max-width: 85%;
     animation: aparecer .38s cubic-bezier(.2, .9, .3, 1.25) backwards;
@@ -413,7 +463,7 @@ aro del avatar); al pasar el mouse se ensancha y la fila toma un tinte suave. */
 .burbuja:focus-visible { outline: 2px solid var(--pj-acento); outline-offset: 2px; }
 
 /* WENDY: las dos burbujas llevan la utilidad "border"; la del usuario lleva además bg-body-secondary.
-   En la del personaje el color del borde sale de --bs-border-color (se redefine acá). */
+    En la del personaje el color del borde sale de --bs-border-color (se redefine acá). */
 .burbuja-pj {
     --bs-border-color: var(--pj-borde);
     background-color: var(--pj-burbuja);
@@ -445,7 +495,7 @@ aro del avatar); al pasar el mouse se ensancha y la fila toma un tinte suave. */
 
 /* Reacción: pastilla (.badge) que se superpone al borde de la burbuja */
 /* WENDY: la pastilla lleva badge rounded-pill bg-body-secondary border mx-2, y el .mensaje lleva
-   align-items-end (usuario) o align-items-start (personaje); Bootstrap no tiene márgenes negativos */
+    align-items-end (usuario) o align-items-start (personaje); Bootstrap no tiene márgenes negativos */
 .reaccion-mensaje { margin-top: -.55rem; }
 
 /* Barra flotante de acciones (se muestra quitando d-none) */
