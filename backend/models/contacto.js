@@ -1,5 +1,6 @@
+//Importa mongoose para definir los esquemas de la base de datos e interactuar con MongoDB 
 const mongoose = require('mongoose');
-
+//Define la estructura de cada objeto dentro del array de palabras clave de un personaje.
 const palabraClaveSchema = new mongoose.Schema(
     {
         palabra: {
@@ -16,7 +17,7 @@ const palabraClaveSchema = new mongoose.Schema(
     { _id: false }
 );
 
-// Esquema principal del Contacto (personaje del universo Harry Potter)
+// Esquema principal del Contacto (personajesHarry Potter)
 const contactoSchema = new mongoose.Schema(
     {
         nombre: {
@@ -50,6 +51,7 @@ const contactoSchema = new mongoose.Schema(
                 message: 'La casa debe ser Gryffindor, Slytherin, Ravenclaw o Hufflepuff',
             },
         },
+ // Define un array de objetos de palabras clave, cada uno con su palabra y respuesta correspondiente.       
         palabrasClave: {
             type: [palabraClaveSchema],
             default: [],
@@ -59,5 +61,6 @@ const contactoSchema = new mongoose.Schema(
         timestamps: true,
     }
 );
+//Exporta el modelo de Contacto para que pueda ser utilizado. 
 
 module.exports = mongoose.model('Contacto', contactoSchema);

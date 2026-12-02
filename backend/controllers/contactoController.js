@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 const Contacto = require('../models/contacto');
 
-
+//Verifica si el modelo Mensaje ya está registrado en mongoose. Si no lo está, intenta requerirrlo.
 function obtenerModeloMensaje() {
     if (mongoose.models.Mensaje) {
         return mongoose.models.Mensaje;
@@ -16,7 +16,7 @@ function obtenerModeloMensaje() {
         throw error;
     }
 }
-
+//Trae la lista de contactos y agrega el último mensaje y los no leídos.
 const getContactos = async (req, res) => {
     try {
         const contactos = await Contacto.find().sort({ nombre: 1 }).lean();
