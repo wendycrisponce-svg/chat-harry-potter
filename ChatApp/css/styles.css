@@ -1,10 +1,10 @@
 /* =========================================================
     HOGWARTS CHAT · estilos.css
-    Base: Bootstrap 5.3.8 (modo oscuro). Acá va SOLO lo que Bootstrap no trae:
-    temas por personaje, fondo animado, vidrio (blur), avatar con aro, ticks,
-    reacciones, puntos de "escribiendo…" y barra de scroll.
-    Espaciado, flex, bordes, badges, separadores y texto chico se resuelven
-    con clases de Bootstrap en el HTML (ver la lista de cambios).
+    Base: Bootstrap 5.3.9 (modo oscuro). Acá va SOLO lo que Bootstrap no trae:
+    temas por personaje, fondo animado, vidrio (blur), avatar con aro,
+    reacciones y barra de scroll.
+    Espaciado, flex, bordes, badges, posicionamiento, separadores y texto chico
+    se resuelven con clases de Bootstrap en el HTML o en el JS que arma las tarjetas.
 
     ÍNDICE
     1) Paleta base     2) Temas por personaje   3) Ajustes a Bootstrap
@@ -165,7 +165,9 @@
 }
 
 /* Opciones de estado del perfil: son .btn.btn-outline-secondary; acá las
-    variables para la paleta y el puntito de color */
+    variables para la paleta. WENDY: el puntito de color es un
+    <span class="estado-punto d-inline-block align-middle rounded-circle me-2"> dentro del label
+    (reutiliza .estado-punto, que toma el color de data-estado del label). */
 .btn-estado {
     --bs-btn-color: var(--bs-body-color);
     --bs-btn-border-color: var(--bs-border-color);
@@ -177,37 +179,17 @@
     --bs-btn-active-border-color: var(--estado-color);
 }
 
-.btn-estado::before {
-    content: "";
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    margin-right: .5rem;
-    border-radius: 50%;
-    background-color: var(--estado-color);
-}
-
-/* Lista transparente (se ven las estrellas) y con texto normal en vez de gris */
+/* Lista transparente (se ven las estrellas). El texto normal en vez de gris sale
+    de la utilidad text-body, que index.js le pone a cada contacto */
 .list-group {
     --bs-list-group-bg: transparent;
-    --bs-list-group-action-color: var(--bs-body-color);
-    --bs-list-group-action-hover-color: var(--bs-body-color);
 }
 
-/* Menú desplegable del usuario: mismo fondo que las barras y tarjetas */
+/* Menú desplegable del usuario: el fondo y el borde salen de bg-body-tertiary y border
+    en el <ul> de index.html. Acá solo el divisor y el hover, que no tienen utilidad */
 .dropdown-menu {
-    --bs-dropdown-bg: var(--bs-tertiary-bg);
-    --bs-dropdown-border-color: var(--bs-border-color);
     --bs-dropdown-divider-bg: var(--bs-border-color);
     --bs-dropdown-link-hover-bg: var(--bs-secondary-bg);
-}
-
-/* Borde dorado sutil para el botón de usuario */
-.dropdown .btn-dark {
-    --bs-btn-border-color: rgba(var(--bs-warning-rgb), 0.65);
-    --bs-btn-hover-border-color: rgb(var(--bs-warning-rgb));
-    --bs-btn-active-border-color: rgb(var(--bs-warning-rgb));
-    --bs-btn-focus-shadow-rgb: var(--bs-warning-rgb);
 }
 
 
@@ -227,17 +209,15 @@
 
 
 /* 5) FONDO ANIMADO: degradé + estrellas que derivan y titilan + niebla.
-    Solo CSS, detrás de todo y sin recibir clics. En el chat (.fondo-pj)
-    el resplandor y la niebla toman el acento del personaje. */
+    Solo CSS. En el chat (.fondo-pj) el resplandor y la niebla toman el acento
+    del personaje.
+    WENDY: la posición sale de utilidades en el HTML: el contenedor lleva
+    position-fixed top-0 bottom-0 start-0 end-0 overflow-hidden pe-none z-n1
+    (detrás de todo y sin recibir clics) y cada .estrellas / .niebla lleva position-absolute. */
 .fondo-magico {
     --estrella: #E9ECF2;
     --niebla: rgba(110, 135, 190, .20);
     --brillo: rgba(120, 150, 215, .22);
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    overflow: hidden;
-    pointer-events: none;
     background:
         radial-gradient(ellipse 85% 45% at 50% -8%, var(--brillo), transparent 70%),
         radial-gradient(ellipse 60% 35% at 95% 108%, var(--brillo), transparent 70%),
@@ -257,7 +237,6 @@
 /* El elemento es más grande que la pantalla y se desplaza justo un "mosaico"
     (220px / 340px): por eso el loop es continuo, sin saltos. */
 .estrellas {
-    position: absolute;
     inset: -220px;
     background-image:
         radial-gradient(2.25px 2.25px at 20px 30px,  var(--estrella) 50%, transparent 100%),
@@ -288,7 +267,6 @@
 @keyframes deriva-2 { to { transform: translate(-340px, 340px); } }
 
 .niebla {
-    position: absolute;
     left: -25%;
     width: 150%;
     height: 55%;
@@ -345,9 +323,6 @@
     backdrop-filter: blur(14px) saturate(140%);
 }
 
-/* Borde dorado sutil para la tarjeta principal */
-/* (ahora lo hacen border-warning border-opacity-25 y shadow-lg en la tarjeta del HTML) */
-
 /* Borde dorado sutil en los inputs y resplandor al enfocarlos */
 .form-control {
     --bs-border-color: rgba(var(--bs-warning-rgb), 0.25);
@@ -373,13 +348,25 @@
     width: 46px;
     height: 46px;
     background-color: var(--pj-acento);
-    background-size: cover;
-    background-position: center;
     color: var(--pj-sobre-acento);
     box-shadow: 0 0 0 2px var(--bs-body-bg), 0 0 0 3.5px color-mix(in srgb, var(--pj-acento) 60%, transparent);
 }
 
 .avatar-lista  { width: 52px; height: 52px; }
+
+/* Colores por casa. index.js pone data-casa en la tarjeta del contacto y cada
+    casa define 3 colores: borde de la foto, aro exterior y barra lateral. */
+[data-casa="gryffindor"] { --casa-borde: #D3A625; --casa-aro: #740001; --casa-barra: #D3A625; }
+[data-casa="slytherin"]  { --casa-borde: #AAAAAA; --casa-aro: #1A472A; --casa-barra: #2A623D; }
+[data-casa="ravenclaw"]  { --casa-borde: #946B2D; --casa-aro: #0E1A40; --casa-barra: #222F5B; }
+[data-casa="hufflepuff"] { --casa-borde: #ECB939; --casa-aro: #372E29; --casa-barra: #ECB939; }
+
+/* WENDY: index.js le agrega "border border-3" a la foto solo si el contacto tiene casa;
+    acá queda el color del borde (--bs-border-color) y el aro, que Bootstrap no tiene. */
+.avatar-lista.border {
+    --bs-border-color: var(--casa-borde, transparent);
+    box-shadow: 0 0 0 2px var(--casa-aro, transparent);
+}
 .avatar-perfil { width: 96px; height: 96px; background-size: cover; background-position: center; }
 
 /* Botón redondo con ícono: cámara del perfil y reacciones / eliminar del chat.
@@ -413,18 +400,18 @@
 
 
 /* 8) LISTA DE CONTACTOS (index.html)
-    Cada fila lleva una línea fija con el acento de su personaje (la misma del
-    aro del avatar); al pasar el mouse se ensancha y la fila toma un tinte suave. */
+    Cada fila lleva una línea fija con el color de su casa (o, si no tiene,
+    el acento de su personaje); al pasar el mouse se ensancha y la fila toma un tinte suave. */
 .contacto {
     --bs-list-group-action-hover-bg: color-mix(in srgb, var(--pj-acento) 9%, transparent);
-    box-shadow: inset 3px 0 0 var(--pj-acento);
+    box-shadow: inset 3px 0 0 var(--casa-barra, var(--pj-acento));
     transition: box-shadow .2s ease, background-color .2s ease;
     animation: entrar-contacto .55s ease-out backwards;
 }
 
 .contacto:hover,
 .contacto:focus-visible {
-    box-shadow: inset 5px 0 0 var(--pj-acento);
+    box-shadow: inset 5px 0 0 var(--casa-barra, var(--pj-acento));
 }
 
 /* Entrada escalonada */
@@ -445,10 +432,6 @@
     background-color: var(--pj-acento);
 }
 
-/* Por las dudas: los badges vacíos no se ven */
-.badge-no-leidos:empty,
-.reaccion-mensaje:empty { display: none; }
-
 
 /* 9) CHAT: BURBUJAS, MENSAJES Y ACCIONES
     Padding, texto largo y sombra salen de px-3 py-2 text-break shadow-sm.
@@ -456,7 +439,6 @@
     WENDY: lo que no está acá lo resuelven utilidades de Bootstrap en el HTML
     (están anotadas en cada bloque). */
 .burbuja {
-    max-width: 85%;
     animation: aparecer .38s cubic-bezier(.2, .9, .3, 1.25) backwards;
 }
 
@@ -478,20 +460,9 @@
 /* WENDY: además de burbuja-eliminada, la burbuja lleva bg-transparent text-body-secondary fst-italic */
 .burbuja-eliminada { border-style: dashed !important; }
 
-.burbuja-eliminada .texto-mensaje::before { content: "🚫 "; font-style: normal; }
-
 /* Contenedor del mensaje: lleva position-relative d-flex flex-column en el HTML */
 .mensaje { max-width: 85%; }
 /* WENDY: dentro de .mensaje la burbuja lleva la utilidad mw-100 (ocupa todo el ancho del mensaje) */
-
-/* Ticks según data-estado="enviado | entregado | leido" */
-/* WENDY: el tilde lleva small lh-1 me-1 en el HTML */
-.estado-mensaje { letter-spacing: -.2em; }
-.estado-mensaje[data-estado="enviado"]::before { content: "✓"; }
-.estado-mensaje[data-estado="entregado"]::before,
-.estado-mensaje[data-estado="leido"]::before { content: "✓✓"; }
-.estado-mensaje[data-estado="leido"] { color: var(--bs-info); }
-.mensaje-pj .estado-mensaje { display: none; } /* el personaje no muestra ticks */
 
 /* Reacción: pastilla (.badge) que se superpone al borde de la burbuja */
 /* WENDY: la pastilla lleva badge rounded-pill bg-body-secondary border mx-2, y el .mensaje lleva
@@ -506,24 +477,8 @@
 
 /* "escribiendo…" (la cursiva viene de fst-italic en el HTML) */
 .escribiendo { color: var(--pj-acento); }
-
-/* WENDY: el contenedor lleva d-inline-flex gap-1 ms-1 align-middle en el HTML */
-
-/* WENDY: cada <i> lleva además rounded-circle en el HTML */
-.puntos i {
-    width: 4px;
-    height: 4px;
-    background-color: currentColor;
-    animation: salto 1.2s ease-in-out infinite;
-}
-
-.puntos i:nth-child(2) { animation-delay: .15s; }
-.puntos i:nth-child(3) { animation-delay: .3s; }
-
-@keyframes salto {
-    0%, 60%, 100% { transform: translateY(0);    opacity: .5; }
-    30%           { transform: translateY(-3px); opacity: 1; }
-}
+/* WENDY: el indicador usa <span class="spinner-grow spinner-grow-sm"> de Bootstrap:
+    toma el color de .escribiendo (currentColor) y ya respeta "menos movimiento". */
 
 
 /* 10) TÍTULOS */
@@ -558,52 +513,9 @@
 
 /* 11) ACCESIBILIDAD: con "menos movimiento" todo queda quieto */
 @media (prefers-reduced-motion: reduce) {
-    .estrellas, .estrellas.capa2, .niebla, .puntos i,
+    .estrellas, .estrellas.capa2, .niebla,
     .fondo-magico::before, .fondo-magico::after,
     .burbuja, .contacto, .aparecer, .app-titulo { animation: none; }
 
     .contacto, .btn-icono { transition: none; }
 }
-/* =========================================================
-   AJUSTES PARA IMÁGENES EN LISTA Y BORDES POR CASA
-   ========================================================= */
-
-/* Asegura que la foto dentro del avatar llene el círculo sin deformarse */
-.avatar img,
-.avatar-lista img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-/* Bordes del color de cada casa según data-casa */
-[data-casa="gryffindor"] .avatar-lista,
-[data-casa="gryffindor"].avatar-lista {
-    border: 3px solid #D3A625;
-    box-shadow: 0 0 0 2px #740001;
-}
-
-[data-casa="slytherin"] .avatar-lista,
-[data-casa="slytherin"].avatar-lista {
-    border: 3px solid #AAAAAA;
-    box-shadow: 0 0 0 2px #1A472A;
-}
-
-[data-casa="ravenclaw"] .avatar-lista,
-[data-casa="ravenclaw"].avatar-lista {
-    border: 3px solid #946B2D;
-    box-shadow: 0 0 0 2px #0E1A40;
-}
-
-[data-casa="hufflepuff"] .avatar-lista,
-[data-casa="hufflepuff"].avatar-lista {
-    border: 3px solid #ECB939;
-    box-shadow: 0 0 0 2px #372E29;
-}
-
-/* Si data-casa viene en la tarjeta, también resalta el borde lateral con el color de casa */
-[data-casa="gryffindor"].contacto { box-shadow: inset 4px 0 0 #D3A625; }
-[data-casa="slytherin"].contacto  { box-shadow: inset 4px 0 0 #2A623D; }
-[data-casa="ravenclaw"].contacto  { box-shadow: inset 4px 0 0 #222F5B; }
-[data-casa="hufflepuff"].contacto { box-shadow: inset 4px 0 0 #ECB939; }
