@@ -9,8 +9,8 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Cinzel:wght@700&display=swap" rel="stylesheet">
 
-        <!-- Bootstrap 5.3.8 -->
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+        <!-- Bootstrap 5.3.9 -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
 
         <!-- Estilos propios (después de Bootstrap para poder sobrescribir sus variables) -->
         <link href="./css/styles.css" rel="stylesheet">
@@ -18,11 +18,11 @@
 
     <body>
         <!-- Fondo animado: estrellas + niebla (solo decorativo) -->
-        <div class="fondo-magico" aria-hidden="true">
-            <div class="estrellas"></div>
-            <div class="estrellas capa2"></div>
-            <div class="niebla n1"></div>
-            <div class="niebla n2"></div>
+        <div class="fondo-magico position-fixed top-0 bottom-0 start-0 end-0 overflow-hidden pe-none z-n1" aria-hidden="true">
+            <div class="estrellas position-absolute"></div>
+            <div class="estrellas capa2 position-absolute"></div>
+            <div class="niebla n1 position-absolute"></div>
+            <div class="niebla n2 position-absolute"></div>
         </div>
 
         <div class="chat border-start border-end d-flex flex-column mx-auto">
@@ -78,13 +78,13 @@
                                 <legend class="form-label small fw-semibold text-body-secondary float-none">Estado</legend>
                                 <div class="d-flex flex-wrap gap-2">
                                     <input type="radio" class="btn-check" name="estado" id="estado-disponible" value="disponible" autocomplete="off" checked>
-                                    <label class="btn btn-outline-secondary btn-estado" for="estado-disponible" data-estado="disponible">Disponible</label>
+                                    <label class="btn btn-outline-secondary btn-estado" for="estado-disponible" data-estado="disponible"><span class="estado-punto d-inline-block align-middle rounded-circle me-2"></span>Disponible</label>
 
                                     <input type="radio" class="btn-check" name="estado" id="estado-ocupado" value="ocupado" autocomplete="off">
-                                    <label class="btn btn-outline-secondary btn-estado" for="estado-ocupado" data-estado="ocupado">Ocupado</label>
+                                    <label class="btn btn-outline-secondary btn-estado" for="estado-ocupado" data-estado="ocupado"><span class="estado-punto d-inline-block align-middle rounded-circle me-2"></span>Ocupado</label>
 
                                     <input type="radio" class="btn-check" name="estado" id="estado-no-molestar" value="no-molestar" autocomplete="off">
-                                    <label class="btn btn-outline-secondary btn-estado" for="estado-no-molestar" data-estado="no-molestar">No molestar</label>
+                                    <label class="btn btn-outline-secondary btn-estado" for="estado-no-molestar" data-estado="no-molestar"><span class="estado-punto d-inline-block align-middle rounded-circle me-2"></span>No molestar</label>
                                 </div>
                             </fieldset>
 
@@ -101,11 +101,11 @@
 
         </div>
         <!-- <script src="perfil.js"></script> -->
-         <script src="./js/config.js"></script>
-         <script src="./js/api.js"></script>
-         <script src="./js/utils.js"></script>
-         <script src="./js/sesion.js"></script>
-         <script src="./js/perfil.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="./js/config.js"></script>
+        <script src="./js/api.js"></script>
+        <script src="./js/utils.js"></script>
+        <script src="./js/sesion.js"></script>
+        <script src="./js/perfil.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
     </body>
 </html>

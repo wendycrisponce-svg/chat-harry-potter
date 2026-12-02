@@ -63,6 +63,7 @@ function crearTarjetaContacto(contacto) {
     tarjeta.classList.add(
         "list-group-item",
         "list-group-item-action",
+        "text-body",
         "contacto",
         "d-flex",
         "align-items-center",
@@ -85,6 +86,11 @@ function crearTarjetaContacto(contacto) {
     imagen.classList.add("avatar", "avatar-lista", "rounded-circle", "object-fit-cover");
     imagen.width = 52;
     imagen.height = 52;
+
+    // Contactos con casa: borde de 3px (el color y el aro por casa los pone el CSS con data-casa).
+    if (contacto.casa) {
+        imagen.classList.add("border", "border-3");
+    }
 
     imagen.addEventListener(
         "error",

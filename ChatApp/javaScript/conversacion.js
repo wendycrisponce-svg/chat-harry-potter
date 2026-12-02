@@ -52,6 +52,9 @@ let mensajesActuales = [];
 const INTENTOS_RESPUESTA = 10;
 const PAUSA_RESPUESTA_MS = 1000;
 
+// Tildes que se muestran junto a la hora de los mensajes del usuario.
+const TILDES_ESTADO = { enviado: "✓", entregado: "✓✓", leido: "✓✓" };
+
 /* =========================================
    CARGAR CONVERSACIÓN
 ========================================= */
@@ -215,7 +218,7 @@ function renderizarMensajes(mensajes, comportamiento = "auto") {
         // Clases de Bootstrap y una clase propia para personalizar el aviso.
         mensajeVacio.classList.add(
             "text-center",
-            "text-muted",
+            "text-body-secondary",
             "mensaje-vacio",
         );
         // Agrega el aviso al contenedor.
@@ -290,7 +293,7 @@ function crearMensaje(mensaje) {
     // Comprueba si el mensaje fue eliminado.
     if (mensaje.eliminado) {
         // Reemplaza el contenido por un aviso de mensaje eliminado.
-        texto.textContent = "Mensaje eliminado";
+        texto.textContent = "🚫 Mensaje eliminado";
         // Cambia el aspecto de la burbuja: sin fondo, gris, cursiva y borde punteado.
         // (bg-body-secondary es el fondo normal de la burbuja del usuario).
         burbuja.classList.remove("bg-body-secondary");
@@ -318,9 +321,10 @@ function crearMensaje(mensaje) {
     const estado = contenedor.querySelector(".estado-mensaje");
 
     if (estado) {
-        // 🎨 CSS: los tildes (✓ / ✓✓) y el color azul de "leído" los dibuja el CSS
-        // según data-estado="enviado | entregado | leido". Acá solo se guarda el valor.
-        estado.dataset.estado = mensaje.estado || "";
+        // Tildes: ✓ enviado, ✓✓ entregado y ✓✓ en azul (text-info de Bootstrap) si está leído.
+        // Si el mensaje todavía está pendiente no muestra ninguno.
+        estado.textContent = TILDES_ESTADO[mensaje.estado] || "";
+        estado.classList.toggle("text-info", mensaje.estado === "leido");
     }
 
     // Reacción.

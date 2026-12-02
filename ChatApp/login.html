@@ -9,8 +9,8 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Cinzel:wght@700&display=swap" rel="stylesheet">
 
-        <!-- Bootstrap 5.3.8 -->
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+        <!-- Bootstrap 5.3.9 -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
 
         <!-- Estilos propios -->
         <link href="./css/styles.css" rel="stylesheet">
@@ -18,11 +18,11 @@
 
     <body>
         <!-- Fondo animado: estrellas + niebla (solo decorativo) -->
-        <div class="fondo-magico" aria-hidden="true">
-            <div class="estrellas"></div>
-            <div class="estrellas capa2"></div>
-            <div class="niebla n1"></div>
-            <div class="niebla n2"></div>
+        <div class="fondo-magico position-fixed top-0 bottom-0 start-0 end-0 overflow-hidden pe-none z-n1" aria-hidden="true">
+            <div class="estrellas position-absolute"></div>
+            <div class="estrellas capa2 position-absolute"></div>
+            <div class="niebla n1 position-absolute"></div>
+            <div class="niebla n2 position-absolute"></div>
         </div>
 
         <!-- Grilla de Bootstrap: la tarjeta ocupa todo el ancho en celular y se angosta en pantallas grandes -->
@@ -63,11 +63,11 @@
             </div>
         </main>
         <!-- <script src="login.js"></script> -->
-         <script src="./js/config.js"></script>
-         <script src="./js/api.js"></script>
-         <script src="./js/utils.js"></script>
-         <script src="./js/sesion.js"></script>
-         <script src="./js/login.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="./js/config.js"></script>
+        <script src="./js/api.js"></script>
+        <script src="./js/utils.js"></script>
+        <script src="./js/sesion.js"></script>
+        <script src="./js/login.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
     </body>
 </html>
