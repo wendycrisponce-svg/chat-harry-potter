@@ -31,7 +31,7 @@
 
     // Límites de caracteres. Son los mismos maxlength de perfil.html.
     const MAX_NOMBRE = 30;
-    const MAX_DESCRIPCION = 100;
+    const MAX_DESCRIPCION = 200;
 
     // Largo máximo (en caracteres) aceptado para fotoUrl. Una foto de 256x256 en JPEG
     // ocupa unas decenas de miles de caracteres; esto solo frena valores absurdos.

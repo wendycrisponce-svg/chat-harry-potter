@@ -68,6 +68,7 @@ app.use("/api/perfil", perfilRoutes);
 
 app.post("/api/auth/login", require("./controllers/authController").login);
 
+app.use("/assets", express.static(path.resolve(__dirname, "../ChatApp/assets")));
 // app.use("/api/auth", authRoutes);
 
 // =============================================

@@ -16,10 +16,10 @@ const obtenerPerfil = async (req, res) => {
 
     if (!perfil) {
       return res.status(200).json({
-        nombre: "",
-        descripcion: "",
+        nombre: "Paloma Marlowe",
+        descripcion: "Hola, soy nueva. Si tardo en responder es que estoy buscando el aula. Las escaleras no paran de moverse...",
         estado: "disponible",
-        fotoUrl: "",
+        fotoUrl: "assets/foto-perfil-paloma.jpg",
       });
     }
 

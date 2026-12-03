@@ -38,15 +38,15 @@ const perfilSchema = new mongoose.Schema(
 
     // Descripción o biografía breve.
 
-    descripcion: {
-      type: String,
-      trim: true,
-      default: "",
-      maxlength: [100, "La descripción no puede superar los 100 caracteres."],
-      default:   "Hola, soy nueva. Si tardo en responder es que estoy buscando el aula. Las escaleras no paran de moverse...",
+   descripcion: {
+     type: String,
+     trim: true,
+     maxlength: [200, "La descripción no puede superar los 200 caracteres."],
+     default:
+     "Hola, soy nueva. Si tardo en responder es que estoy buscando el aula. Las escaleras no paran de moverse...",
     },
 
-    // Estado actual mostrado en el perfil.
+    // Estado current mostrado en el perfil.
 
     estado: {
       type: String,
