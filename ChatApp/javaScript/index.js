@@ -1,8 +1,8 @@
-//index.js
+// index.js
 /*
  * Solicita los contactos al backend y construye la lista de chats.
- * Cada tarjeta muestra la información del contacto, su último mensaje,
- * la hora y la cantidad de mensajes no leídos.
+ * Cada tarjeta muestra la información del contacto, su descripción,
+ * su último mensaje, la hora y la cantidad de mensajes no leídos.
  */
 
 const listaContactos = document.getElementById("lista-contactos");
@@ -10,6 +10,18 @@ const buscador = document.getElementById("buscador");
 const sinResultados = document.getElementById("sin-resultados");
 
 let contactosCargados = [];
+
+// Descripciones de respaldo por si el backend aún no envía el campo "descripcion"
+const DESCRIPCIONES_PERSONAJES = {
+    "Harry Potter": "Defensa Contra las Artes Oscuras, Quidditch y aventuras en Hogwarts.",
+    "Hermione Granger": "Hechizos, libros de la biblioteca, pociones y normas de Hogwarts.",
+    "Draco Malfoy": "Orgullo de Slytherin, pociones y rivalidades escolares.",
+    "Severus Snape": "Pociones avanzadas, Artes Oscuras y disciplina estricta.",
+    "Lord Voldemort": "Magia tenebrosa, ambición y secretos de Slytherin.",
+    "Luna Lovegood": "Criaturas mágicas, misterios de Ravenclaw y teorías peculiares.",
+    "Nymphadora Tonks": "Metamorfomagia, trabajo de Auror y humor de Hufflepuff.",
+    "Rubeus Hagrid": "Criaturas mágicas, el Bosque Prohibido y té en su cabaña.",
+};
 
 // Carga los contactos desde el backend
 async function cargarContactos() {
@@ -57,6 +69,17 @@ function renderizarContactos(contactos) {
     );
 }
 
+// Obtiene la descripción del personaje (del backend o del mapa local)
+function obtenerDescripcionContacto(contacto) {
+    return (
+        contacto.descripcion ||
+        contacto.personalidad ||
+        contacto.bio ||
+        DESCRIPCIONES_PERSONAJES[contacto.nombre] ||
+        ""
+    );
+}
+
 // Crea la tarjeta de un contacto
 function crearTarjetaContacto(contacto) {
     const tarjeta = document.createElement("a");
@@ -87,7 +110,6 @@ function crearTarjetaContacto(contacto) {
     imagen.width = 52;
     imagen.height = 52;
 
-    // Contactos con casa: borde de 3px (el color y el aro por casa los pone el CSS con data-casa).
     if (contacto.casa) {
         imagen.classList.add("border", "border-3");
     }
@@ -116,7 +138,7 @@ function crearTarjetaContacto(contacto) {
 
     avatarWrap.append(imagen, puntoEstado);
 
-    // Información textual: nombre, hora, último mensaje y badge de no leídos
+    // Información textual: nombre, descripción, hora, último mensaje y badge de no leídos
     const informacion = document.createElement("div");
     informacion.classList.add("flex-grow-1", "overflow-hidden");
 
@@ -133,6 +155,21 @@ function crearTarjetaContacto(contacto) {
 
     filaSuperior.append(nombre, hora);
 
+    // Descripción temática del personaje
+    const textoDescripcion = obtenerDescripcionContacto(contacto);
+    let descripcionEl = null;
+    if (textoDescripcion) {
+        descripcionEl = document.createElement("p");
+        descripcionEl.classList.add(
+            "contacto-descripcion",
+            "text-warning-emphasis",
+            "text-truncate",
+            "small",
+            "mb-1",
+        );
+        descripcionEl.textContent = textoDescripcion;
+    }
+
     const filaInferior = document.createElement("div");
     filaInferior.classList.add("d-flex", "justify-content-between", "align-items-center", "gap-2");
 
@@ -143,7 +180,12 @@ function crearTarjetaContacto(contacto) {
     const badge = crearBadgeNoLeidos(contacto.mensajesNoLeidos);
 
     filaInferior.append(ultimoMensaje, badge);
-    informacion.append(filaSuperior, filaInferior);
+
+    if (descripcionEl) {
+        informacion.append(filaSuperior, descripcionEl, filaInferior);
+    } else {
+        informacion.append(filaSuperior, filaInferior);
+    }
 
     tarjeta.append(avatarWrap, informacion);
     return tarjeta;
@@ -206,13 +248,15 @@ function mostrarErrorContactos(mensaje) {
     listaContactos.replaceChildren(aviso, reintentar);
 }
 
-// Filtra los contactos cargados según el texto del buscador
+// Filtra los contactos cargados según el texto del buscador (por nombre o descripción)
 if (buscador) {
     buscador.addEventListener("input", (evento) => {
         const termino = evento.target.value.trim().toLowerCase();
-        const filtrados = contactosCargados.filter((contacto) =>
-            (contacto.nombre || "").toLowerCase().includes(termino),
-        );
+        const filtrados = contactosCargados.filter((contacto) => {
+            const nombreCoincide = (contacto.nombre || "").toLowerCase().includes(termino);
+            const descCoincide = obtenerDescripcionContacto(contacto).toLowerCase().includes(termino);
+            return nombreCoincide || descCoincide;
+        });
 
         renderizarContactos(filtrados);
 

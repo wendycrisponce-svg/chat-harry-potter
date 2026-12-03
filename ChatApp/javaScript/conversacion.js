@@ -41,8 +41,10 @@ const botonEnviar = document.getElementById("btn-enviar");
 // URLSearchParams permite leer los parámetros de la dirección.
 // Ejemplo: conversacion.html?id=123
 const parametrosURL = new URLSearchParams(window.location.search);
-const contactoId = parametrosURL.get("id");
-
+let contactoId = parametrosURL.get("id");
+window.setContactoActivo = function (nuevoId) {
+    contactoId = nuevoId;
+};
 // Últimos mensajes recibidos del backend.
 // Este array conserva los mensajes que se cargaron en la conversación.
 let mensajesActuales = [];
@@ -514,7 +516,11 @@ formularioMensaje.addEventListener("submit", enviarMensaje);
 
 /* =========================================
    INICIALIZACIÓN
+   
 ========================================= */
+if (contactoId) {
+    cargarConversacion();
+}
 
 // Carga la conversación al abrir la página
 cargarConversacion();

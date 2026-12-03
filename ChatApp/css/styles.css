@@ -519,3 +519,44 @@
 
     .contacto, .btn-icono { transition: none; }
 }
+
+/* Columna izquierda ajustable por el usuario en escritorio */
+@media (min-width: 992px) {
+    aside.columna-contactos-ajustable {
+        width: var(--ancho-sidebar, 380px);
+        flex: 0 0 var(--ancho-sidebar, 380px);
+        min-width: 280px;
+        max-width: 65vw;
+}
+
+    .divisor-columnas {
+        width: 8px;
+        margin-left: -4px;
+        margin-right: -4px;
+        cursor: col-resize;
+        user-select: none;
+        touch-action: none;
+        background-color: transparent;
+        transition: background-color 0.15s ease;
+    }
+
+    .divisor-columnas::after {
+        content: "";
+        width: 2px;
+        height: 100%;
+        background-color: var(--bs-border-color);
+        transition: background-color 0.15s ease, width 0.15s ease;
+    }
+
+    .divisor-columnas:hover::after,
+    .divisor-columnas.arrastrando::after {
+        width: 3px;
+        background-color: var(--bs-warning, #ebb941);
+    }
+
+    body.redimensionando-panel,
+    body.redimensionando-panel * {
+        cursor: col-resize !important;
+        user-select: none !important;
+    }
+}

@@ -5,92 +5,373 @@
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>Hogwarts Chat</title>
 
-        <!-- Fuentes: Nunito (base) + la fuente de cada personaje para su nombre -->
+        <!-- Fuentes: Nunito (base) + la fuente de cada personaje -->
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Cinzel:wght@700&family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Baloo+2:wght@700&family=Fredoka:wght@600&family=Marcellus&family=IM+Fell+English&family=Pirata+One&display=swap"
-            rel="stylesheet" />
+            href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Baloo+2:wght@500;700&family=Fredoka:wght@500;600&family=Marcellus&family=IM+Fell+English&family=Pirata+One&display=swap"
+            rel="stylesheet"
+        />
 
-        <!-- Bootstrap 5.3.9 -->
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <!-- Bootstrap 5.3.9 + Bootstrap Icons -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        />
 
         <!-- Estilos propios -->
         <link href="./css/styles.css" rel="stylesheet" />
     </head>
 
-    <body>
+    <body class="overflow-hidden">
         <!-- Fondo animado: estrellas + niebla (solo decorativo) -->
-        <div class="fondo-magico position-fixed top-0 bottom-0 start-0 end-0 overflow-hidden pe-none z-n1"
-            aria-hidden="true">
+        <div
+            class="fondo-magico fondo-pj position-fixed top-0 bottom-0 start-0 end-0 overflow-hidden pe-none z-n1"
+            aria-hidden="true"
+        >
             <div class="estrellas position-absolute"></div>
             <div class="estrellas capa2 position-absolute"></div>
             <div class="niebla n1 position-absolute"></div>
             <div class="niebla n2 position-absolute"></div>
         </div>
 
-        <div class="chat border-start border-end d-flex flex-column mx-auto">
-            <!-- ENCABEZADO: título + menú de usuario + buscador -->
-            <header
-                class="app-header vidrio position-relative z-2 shadow-sm bg-body-tertiary bg-opacity-75 border-bottom p-3">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h1 class="app-titulo fs-3 fw-bold mb-0">Hogwarts Chat</h1>
+        <div class="container-fluid p-0">
+            <div class="row g-0 flex-nowrap">
+                <!-- ================= COLUMNA IZQUIERDA: LISTA DE CONTACTOS ================= -->
+                <aside
+                    class="col-12 col-lg-auto columna-contactos-ajustable d-flex flex-column vh-100 bg-body-tertiary bg-opacity-75 vidrio position-relative z-2"
+                >
+                    <!-- Encabezado: título + menú de usuario + buscador -->
+                    <header
+                        class="app-header vidrio position-relative z-2 shadow-sm bg-body-tertiary bg-opacity-75 border-bottom p-3"
+                    >
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h1 class="app-titulo fs-3 fw-bold mb-0">Hogwarts Chat</h1>
 
-                    <div class="dropdown">
-                        <button type="button"
-                            class="btn btn-dark btn-sm d-inline-flex align-items-center p-2 border-warning border-opacity-75"
-                            data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menú de usuario">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16"
-                                fill="currentColor" aria-hidden="true">
-                                <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3Zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
-                            </svg>
-                        </button>
-
-                        <ul class="dropdown-menu dropdown-menu-end bg-body-tertiary border shadow">
-                            <li>
-                                <a class="dropdown-item d-flex align-items-center gap-2" href="perfil.html">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"
-                                        fill="currentColor" aria-hidden="true">
+                            <div class="dropdown">
+                                <button
+                                    type="button"
+                                    class="btn btn-dark btn-sm d-inline-flex align-items-center p-2 border-warning border-opacity-75"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false"
+                                    aria-label="Menú de usuario"
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="20"
+                                        height="20"
+                                        viewBox="0 0 16 16"
+                                        fill="currentColor"
+                                        aria-hidden="true"
+                                    >
                                         <path
-                                            d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3Zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+                                            d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3Zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"
+                                        />
                                     </svg>
-                                    Mi perfil
-                                </a>
-                            </li>
-                            <li>
-                                <hr class="dropdown-divider" />
-                            </li>
-                            <li>
-                                <a id="cerrar-sesion"
-                                    class="dropdown-item d-flex align-items-center gap-2 text-danger-emphasis"
-                                    href="login.html">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"
-                                        fill="currentColor" aria-hidden="true">
-                                        <path fill-rule="evenodd"
-                                            d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0z" />
-                                        <path fill-rule="evenodd"
-                                            d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708z" />
-                                    </svg>
-                                    Cerrar sesión
-                                </a>
-                            </li>
-                        </ul>
+                                </button>
+
+                                <ul class="dropdown-menu dropdown-menu-end bg-body-tertiary border shadow">
+                                    <li>
+                                        <a class="dropdown-item d-flex align-items-center gap-2" href="perfil.html">
+                                            <svg
+                                                xmlns="http://www.w3.org/2000/svg"
+                                                width="16"
+                                                height="16"
+                                                viewBox="0 0 16 16"
+                                                fill="currentColor"
+                                                aria-hidden="true"
+                                            >
+                                                <path
+                                                    d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3Zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"
+                                                />
+                                            </svg>
+                                            Mi perfil
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <hr class="dropdown-divider" />
+                                    </li>
+                                    <li>
+                                        <a
+                                            id="cerrar-sesion"
+                                            class="dropdown-item d-flex align-items-center gap-2 text-danger-emphasis"
+                                            href="login.html"
+                                        >
+                                            <svg
+                                                xmlns="http://www.w3.org/2000/svg"
+                                                width="16"
+                                                height="16"
+                                                viewBox="0 0 16 16"
+                                                fill="currentColor"
+                                                aria-hidden="true"
+                                            >
+                                                <path
+                                                    fill-rule="evenodd"
+                                                    d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0z"
+                                                />
+                                                <path
+                                                    fill-rule="evenodd"
+                                                    d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708z"
+                                                />
+                                            </svg>
+                                            Cerrar sesión
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <input
+                            id="buscador"
+                            type="search"
+                            class="form-control bg-body bg-opacity-75"
+                            placeholder="Buscar personaje…"
+                            aria-label="Buscar personaje"
+                        />
+                    </header>
+
+                    <!-- Lista de contactos -->
+                    <div class="flex-grow-1 overflow-auto">
+                        <div id="lista-contactos" class="list-group list-group-flush"></div>
+
+                        <p id="sin-resultados" class="text-body-secondary text-center p-4 mb-0 d-none">
+                            No encontramos ese personaje.
+                        </p>
+                    </div>
+                </aside>
+
+                <!-- Divisor arrastrable entre lista y conversación (solo escritorio) -->
+                <div
+                    id="divisor-columnas"
+                    class="divisor-columnas d-none d-lg-flex align-items-center justify-content-center position-relative z-2"
+                    role="separator"
+                    aria-orientation="vertical"
+                    aria-label="Ajustar ancho de la lista de contactos"
+                    title="Arrastrá para ajustar el ancho (doble clic para restablecer)"
+                ></div>
+
+                <!-- ================= COLUMNA DERECHA: CONVERSACIÓN ================= -->
+                <main class="d-none d-lg-block col flex-grow-1 p-0">
+                    <div class="chat d-flex flex-column w-100 mw-100 mx-auto">
+                        <!-- Encabezado del contacto -->
+                        <header
+                            class="chat-header vidrio d-flex align-items-center gap-3 px-3 py-2 border-bottom border-2 shadow-sm position-relative z-2"
+                        >
+                            <!-- Foto + punto de estado -->
+                            <div class="position-relative flex-shrink-0">
+                                <img
+                                    id="foto-contacto"
+                                    class="avatar rounded-circle object-fit-cover"
+                                    src="img/default.png"
+                                    alt=""
+                                />
+                                <span
+                                    id="estado-punto"
+                                    class="estado-punto position-absolute bottom-0 end-0 rounded-circle border border-2"
+                                ></span>
+                            </div>
+
+                            <!-- Nombre, estado y "escribiendo..." -->
+                            <div class="flex-grow-1 overflow-hidden">
+                                <h2
+                                    id="nombre-contacto"
+                                    class="pj-nombre h5 fw-normal mb-0 text-truncate"
+                                ></h2>
+                                <small
+                                    id="estado-contacto"
+                                    class="d-block text-body-secondary"
+                                ></small>
+
+                                <div
+                                    id="indicador-escribiendo"
+                                    class="escribiendo small fst-italic"
+                                    hidden
+                                >
+                                    escribiendo<span
+                                        class="spinner-grow spinner-grow-sm ms-1 align-middle"
+                                        aria-hidden="true"
+                                    ></span>
+                                </div>
+                            </div>
+                        </header>
+
+                        <!-- Mensajes -->
+                        <div
+                            id="lista-mensajes"
+                            class="flex-grow-1 overflow-auto d-flex flex-column gap-2 p-3"
+                            role="log"
+                            aria-live="polite"
+                        ></div>
+
+                        <!-- Escribir y enviar -->
+                        <form
+                            id="formulario-mensaje"
+                            class="vidrio bg-body-tertiary bg-opacity-75 border-top d-flex align-items-center gap-2 p-2 position-relative z-2"
+                            autocomplete="off"
+                        >
+                            <input
+                                id="input-mensaje"
+                                type="text"
+                                class="form-control rounded-pill"
+                                placeholder="Escribí un mensaje"
+                                aria-label="Escribí un mensaje"
+                            />
+                            <button
+                                id="btn-enviar"
+                                type="submit"
+                                class="btn btn-acento btn-icono rounded-circle p-0 d-inline-flex align-items-center justify-content-center flex-shrink-0"
+                                aria-label="Enviar mensaje"
+                            >
+                                <i class="bi bi-send-fill"></i>
+                            </button>
+                        </form>
+                    </div>
+                </main>
+            </div>
+        </div>
+
+        <!-- =====================================================================
+             PLANTILLAS DE MENSAJE
+             ===================================================================== -->
+
+        <!-- Mensaje del usuario (derecha) -->
+        <template id="tpl-mensaje-usuario">
+            <div class="mensaje position-relative d-flex flex-column align-items-end align-self-end">
+                <div
+                    class="burbuja burbuja-usuario bg-body-secondary border rounded-4 px-3 py-2 text-break shadow-sm mw-100"
+                    tabindex="0"
+                >
+                    <span class="texto-mensaje"></span>
+                    <div class="text-end mt-1">
+                        <small class="hora-mensaje text-body-secondary"></small>
+                        <span class="estado-mensaje small lh-1 ms-1" data-estado=""></span>
                     </div>
                 </div>
+                <span class="reaccion-mensaje badge rounded-pill bg-body-secondary border mx-2"></span>
+                <div
+                    class="acciones-mensaje d-none d-flex align-items-center gap-1 position-absolute bottom-100 end-0 bg-body-tertiary border rounded-pill shadow-sm p-1 aparecer"
+                >
+                    <button
+                        type="button"
+                        class="btn btn-icono rounded-circle p-0 btn-reaccion"
+                        data-emoji="👍"
+                        aria-label="Reaccionar con 👍"
+                    >
+                        👍
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-icono rounded-circle p-0 btn-reaccion"
+                        data-emoji="❤️"
+                        aria-label="Reaccionar con ❤️"
+                    >
+                        ❤️
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-icono rounded-circle p-0 btn-reaccion"
+                        data-emoji="😂"
+                        aria-label="Reaccionar con 😂"
+                    >
+                        😂
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-icono rounded-circle p-0 btn-reaccion"
+                        data-emoji="😮"
+                        aria-label="Reaccionar con 😮"
+                    >
+                        😮
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-icono rounded-circle p-0 btn-reaccion"
+                        data-emoji="😢"
+                        aria-label="Reaccionar con 😢"
+                    >
+                        😢
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-icono rounded-circle p-0 btn-eliminar text-danger"
+                        aria-label="Eliminar mensaje"
+                    >
+                        <i class="bi bi-trash3"></i>
+                    </button>
+                </div>
+            </div>
+        </template>
 
-                <input id="buscador" type="search" class="form-control bg-body bg-opacity-75"
-                    placeholder="Buscar personaje…" aria-label="Buscar personaje" />
-            </header>
-
-            <!-- Contenedor vacío: index.js carga los contactos desde /api/contactos -->
-            <main class="flex-grow-1 overflow-auto">
-                <div id="lista-contactos" class="list-group list-group-flush"></div>
-
-                <p id="sin-resultados" class="text-body-secondary text-center p-4 mb-0 d-none">
-                    No encontramos ese personaje.
-                </p>
-            </main>
-        </div>
+        <!-- Mensaje del personaje (izquierda) -->
+        <template id="tpl-mensaje-contacto">
+            <div class="mensaje mensaje-pj position-relative d-flex flex-column align-items-start align-self-start">
+                <div
+                    class="burbuja burbuja-pj border rounded-4 px-3 py-2 text-break shadow-sm mw-100"
+                    tabindex="0"
+                >
+                    <span class="texto-mensaje"></span>
+                    <div class="text-end mt-1">
+                        <small class="hora-mensaje text-body-secondary"></small>
+                    </div>
+                </div>
+                <span class="reaccion-mensaje badge rounded-pill bg-body-secondary border mx-2"></span>
+                <div
+                    class="acciones-mensaje d-none d-flex align-items-center gap-1 position-absolute bottom-100 start-0 bg-body-tertiary border rounded-pill shadow-sm p-1 aparecer"
+                >
+                    <button
+                        type="button"
+                        class="btn btn-icono rounded-circle p-0 btn-reaccion"
+                        data-emoji="👍"
+                        aria-label="Reaccionar con 👍"
+                    >
+                        👍
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-icono rounded-circle p-0 btn-reaccion"
+                        data-emoji="❤️"
+                        aria-label="Reaccionar con ❤️"
+                    >
+                        ❤️
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-icono rounded-circle p-0 btn-reaccion"
+                        data-emoji="😂"
+                        aria-label="Reaccionar con 😂"
+                    >
+                        😂
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-icono rounded-circle p-0 btn-reaccion"
+                        data-emoji="😮"
+                        aria-label="Reaccionar con 😮"
+                    >
+                        😮
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-icono rounded-circle p-0 btn-reaccion"
+                        data-emoji="😢"
+                        aria-label="Reaccionar con 😢"
+                    >
+                        😢
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-icono rounded-circle p-0 btn-eliminar text-danger"
+                        aria-label="Eliminar mensaje"
+                    >
+                        <i class="bi bi-trash3"></i>
+                    </button>
+                </div>
+            </div>
+        </template>
 
         <!-- Bootstrap JS -->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
@@ -99,10 +380,12 @@
         <script src="javaScript/config.js"></script>
         <script src="javaScript/api.js"></script>
         <script src="javaScript/utils.js"></script>
+        <script src="javaScript/sesion.js"></script>
+        <script src="javaScript/acciones-mensaje.js"></script>
         <script src="javaScript/index.js"></script>
-
-        <!-- Script de música -->
+        <script src="javaScript/conversacion.js"></script>
+        <script src="javaScript/split-chat.js"></script>
+        <script src="javaScript/redimensionar-panel.js"></script>
         <script src="javaScript/musica.js"></script>
     </body>
-
 </html>
