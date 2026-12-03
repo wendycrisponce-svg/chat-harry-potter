@@ -7,24 +7,20 @@ const Perfil = require("../models/Perfil");
 // GET /api/perfil
 //
 // Busca el perfil guardado en la base de datos
-// y lo devuelve al frontend.
+// y lo devuelve al frontend. Si no existe, lo
+// crea con los valores por defecto del modelo.
 //
 
 const obtenerPerfil = async (req, res) => {
   try {
-    const perfil = await Perfil.findOne().lean();
+    let perfil = await Perfil.findOne().lean();
 
     if (!perfil) {
-      return res.status(200).json({
-        nombre: "",
-        descripcion: "",
-        estado: "disponible",
-        fotoUrl: "",
-      });
+      const creado = await Perfil.create({});
+      perfil = creado.toObject();
     }
 
     return res.status(200).json(perfil);
-
   } catch (error) {
     console.error("Error en obtenerPerfil:", error);
 
