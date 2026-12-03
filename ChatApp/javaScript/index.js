@@ -13,14 +13,19 @@ let contactosCargados = [];
 
 // Descripciones de respaldo por si el backend aún no envía el campo "descripcion"
 const DESCRIPCIONES_PERSONAJES = {
-    "Harry Potter": "Defensa Contra las Artes Oscuras, Quidditch y aventuras en Hogwarts.",
-    "Hermione Granger": "Hechizos, libros de la biblioteca, pociones y normas de Hogwarts.",
+    "Harry Potter":
+        "Defensa Contra las Artes Oscuras, Quidditch y aventuras en Hogwarts.",
+    "Hermione Granger":
+        "Hechizos, libros de la biblioteca, pociones y normas de Hogwarts.",
     "Draco Malfoy": "Orgullo de Slytherin, pociones y rivalidades escolares.",
     "Severus Snape": "Pociones avanzadas, Artes Oscuras y disciplina estricta.",
     "Lord Voldemort": "Magia tenebrosa, ambición y secretos de Slytherin.",
-    "Luna Lovegood": "Criaturas mágicas, misterios de Ravenclaw y teorías peculiares.",
-    "Nymphadora Tonks": "Metamorfomagia, trabajo de Auror y humor de Hufflepuff.",
-    "Rubeus Hagrid": "Criaturas mágicas, el Bosque Prohibido y té en su cabaña.",
+    "Luna Lovegood":
+        "Criaturas mágicas, misterios de Ravenclaw y teorías peculiares.",
+    "Nymphadora Tonks":
+        "Metamorfomagia, trabajo de Auror y humor de Hufflepuff.",
+    "Rubeus Hagrid":
+        "Criaturas mágicas, el Bosque Prohibido y té en su cabaña.",
 };
 
 // Carga los contactos desde el backend
@@ -57,16 +62,13 @@ function ordenarContactosPorFecha(contactos) {
 // Crea y muestra las tarjetas de contactos
 function renderizarContactos(contactos) {
     if (contactos.length === 0) {
-        mostrarMensajeLista("No hay contactos disponibles.", "text-body-secondary");
         if (sinResultados) sinResultados.classList.add("d-none");
         return;
     }
 
     if (sinResultados) sinResultados.classList.add("d-none");
 
-    listaContactos.replaceChildren(
-        ...contactos.map(crearTarjetaContacto),
-    );
+    listaContactos.replaceChildren(...contactos.map(crearTarjetaContacto));
 }
 
 // Obtiene la descripción del personaje (del backend o del mapa local)
@@ -102,11 +104,20 @@ function crearTarjetaContacto(contacto) {
 
     // Avatar + punto de estado
     const avatarWrap = document.createElement("div");
-    avatarWrap.classList.add("avatar-wrap", "position-relative", "flex-shrink-0");
+    avatarWrap.classList.add(
+        "avatar-wrap",
+        "position-relative",
+        "flex-shrink-0",
+    );
 
     const imagen = document.createElement("img");
     imagen.alt = `Foto de ${contacto.nombre}`;
-    imagen.classList.add("avatar", "avatar-lista", "rounded-circle", "object-fit-cover");
+    imagen.classList.add(
+        "avatar",
+        "avatar-lista",
+        "rounded-circle",
+        "object-fit-cover",
+    );
     imagen.width = 52;
     imagen.height = 52;
 
@@ -143,14 +154,24 @@ function crearTarjetaContacto(contacto) {
     informacion.classList.add("flex-grow-1", "overflow-hidden");
 
     const filaSuperior = document.createElement("div");
-    filaSuperior.classList.add("d-flex", "justify-content-between", "align-items-baseline", "gap-2");
+    filaSuperior.classList.add(
+        "d-flex",
+        "justify-content-between",
+        "align-items-baseline",
+        "gap-2",
+    );
 
     const nombre = document.createElement("span");
     nombre.classList.add("contacto-nombre", "fs-5", "lh-sm", "text-truncate");
     nombre.textContent = contacto.nombre;
 
     const hora = document.createElement("time");
-    hora.classList.add("contacto-hora", "small", "text-body-secondary", "flex-shrink-0");
+    hora.classList.add(
+        "contacto-hora",
+        "small",
+        "text-body-secondary",
+        "flex-shrink-0",
+    );
     hora.textContent = formatearFecha(contacto.ultimoMensaje?.fecha);
 
     filaSuperior.append(nombre, hora);
@@ -171,10 +192,21 @@ function crearTarjetaContacto(contacto) {
     }
 
     const filaInferior = document.createElement("div");
-    filaInferior.classList.add("d-flex", "justify-content-between", "align-items-center", "gap-2");
+    filaInferior.classList.add(
+        "d-flex",
+        "justify-content-between",
+        "align-items-center",
+        "gap-2",
+    );
 
     const ultimoMensaje = document.createElement("p");
-    ultimoMensaje.classList.add("contacto-ultimo", "text-body-secondary", "text-truncate", "small", "mb-0");
+    ultimoMensaje.classList.add(
+        "contacto-ultimo",
+        "text-body-secondary",
+        "text-truncate",
+        "small",
+        "mb-0",
+    );
     ultimoMensaje.textContent = obtenerTextoUltimoMensaje(contacto);
 
     const badge = crearBadgeNoLeidos(contacto.mensajesNoLeidos);
@@ -213,7 +245,12 @@ function obtenerTextoUltimoMensaje(contacto) {
 // Crea el indicador de mensajes no leídos
 function crearBadgeNoLeidos(cantidad) {
     const badge = document.createElement("span");
-    badge.classList.add("badge-no-leidos", "badge", "rounded-pill", "flex-shrink-0");
+    badge.classList.add(
+        "badge-no-leidos",
+        "badge",
+        "rounded-pill",
+        "flex-shrink-0",
+    );
 
     const total = Number(cantidad);
     if (!Number.isFinite(total) || total <= 0) {
@@ -241,7 +278,13 @@ function mostrarErrorContactos(mensaje) {
 
     const reintentar = document.createElement("button");
     reintentar.type = "button";
-    reintentar.classList.add("btn", "btn-outline-secondary", "btn-sm", "d-block", "mx-auto");
+    reintentar.classList.add(
+        "btn",
+        "btn-outline-secondary",
+        "btn-sm",
+        "d-block",
+        "mx-auto",
+    );
     reintentar.textContent = "Reintentar";
 
     reintentar.addEventListener("click", cargarContactos);
@@ -253,8 +296,12 @@ if (buscador) {
     buscador.addEventListener("input", (evento) => {
         const termino = evento.target.value.trim().toLowerCase();
         const filtrados = contactosCargados.filter((contacto) => {
-            const nombreCoincide = (contacto.nombre || "").toLowerCase().includes(termino);
-            const descCoincide = obtenerDescripcionContacto(contacto).toLowerCase().includes(termino);
+            const nombreCoincide = (contacto.nombre || "")
+                .toLowerCase()
+                .includes(termino);
+            const descCoincide = obtenerDescripcionContacto(contacto)
+                .toLowerCase()
+                .includes(termino);
             return nombreCoincide || descCoincide;
         });
 

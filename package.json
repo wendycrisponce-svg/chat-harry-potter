@@ -1,7 +1,31 @@
 {
   "dependencies": {
+    "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "mongoose": "^9.13.1"
+  },
+  "name": "chat-harry-potter",
+  "version": "1.0.0",
+  "description": "README · MD\r ⚡ Chat Mágico - Fandom Harry Potter\r Trabajo Práctico grupal de desarrollo web full-stack. Consiste en una aplicación de chat interactiva con personajes del universo de Harry Potter, respuestas automáticas por palabras clave, estados de mensaje en tiempo real y perfil editable.\r 🧙‍♂️ Temática Elegida\r Personajes de Fandom (Harry Potter): Los contactos son personajes icónicos de la saga (como Harry, Hermione, Snape, Dumbledore, etc.), cada uno con su propio repertorio de respuestas automáticas y palabras clave.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon backend/server.js",
+    "start": "node backend/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wendycrisponce-svg/chat-harry-potter.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/wendycrisponce-svg/chat-harry-potter/issues"
+  },
+  "homepage": "https://github.com/wendycrisponce-svg/chat-harry-potter#readme",
+  "devDependencies": {
+    "nodemon": "^3.1.14"
   }
 }

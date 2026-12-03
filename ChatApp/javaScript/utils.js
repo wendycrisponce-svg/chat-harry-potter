@@ -66,19 +66,63 @@ function obtenerTema(contacto) {
     return TEMAS_PERSONAJE.find((clave) => nombre.includes(clave)) || "";
 }
 
+// =============================================
+// FORMATEAR FECHAS DE LOS MENSAJES
+// =============================================
+
 function formatearFecha(fecha) {
+    // Comprueba que exista una fecha.
     if (!fecha) {
         return "";
     }
 
+    // Convierte el dato recibido en un objeto Date.
     const fechaMensaje = new Date(fecha);
 
+    // Comprueba que la fecha sea válida.
     if (Number.isNaN(fechaMensaje.getTime())) {
         return "";
     }
 
-    return fechaMensaje.toLocaleTimeString("es-AR", {
+    // Obtiene la fecha y hora actuales.
+    const ahora = new Date();
+
+    // Compara las fechas sin tener en cuenta la hora.
+    const hoy = new Date(
+        ahora.getFullYear(),
+        ahora.getMonth(),
+        ahora.getDate()
+    );
+
+    const ayer = new Date(hoy);
+    ayer.setDate(ayer.getDate() - 1);
+
+    const diaMensaje = new Date(
+        fechaMensaje.getFullYear(),
+        fechaMensaje.getMonth(),
+        fechaMensaje.getDate()
+    );
+
+    // Formato de hora: HH:MM.
+    const hora = fechaMensaje.toLocaleTimeString("es-AR", {
         hour: "2-digit",
         minute: "2-digit",
+    });
+
+    // Si el mensaje es de hoy, muestra solamente la hora.
+    if (diaMensaje.getTime() === hoy.getTime()) {
+        return hora;
+    }
+
+    // Si el mensaje es de ayer, agrega la palabra "Ayer".
+    if (diaMensaje.getTime() === ayer.getTime()) {
+        return `Ayer ${hora}`;
+    }
+
+    // Para fechas anteriores, muestra día/mes/año.
+    return fechaMensaje.toLocaleDateString("es-AR", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
     });
 }

@@ -70,54 +70,48 @@ function agregarAccionesMensaje(contenedor, mensaje) {
 
     // Al hacer clic, solicita eliminar el mensaje.
     // evento.currentTarget es el botón al que se le asignó el evento.
-    barra
-        .querySelector(".btn-eliminar")
-        .addEventListener("click", (evento) => {
-            eliminarMensaje(contenedor, mensaje, evento.currentTarget);
-        });
+    barra.querySelector(".btn-eliminar").addEventListener("click", (evento) => {
+        eliminarMensaje(contenedor, mensaje, evento.currentTarget);
+    });
 }
 
 // =============================================
 // GUARDAR UNA REACCIÓN
 // =============================================
 
-// Recibe:
-// contenedor: mensaje que se está modificando.
-// mensaje: objeto del mensaje.
-// emoji: reacción elegida.
-// boton: botón que se pulsó.
-//
-// Envía la reacción al backend y actualiza el mensaje
-// en la interfaz cuando la operación tiene éxito.
 async function reaccionarMensaje(contenedor, mensaje, emoji, boton) {
     // Deshabilita el botón para evitar varios clics
     // mientras se procesa la solicitud.
     boton.disabled = true;
+
+    // Comprueba si el usuario seleccionó nuevamente
+    // el mismo emoji que ya tenía el mensaje.
+    const nuevaReaccion = mensaje.reaccion === emoji ? null : emoji;
 
     try {
         // Solicita al backend actualizar la reacción.
         // Método PUT: modifica un recurso existente.
         //
         // Ruta: /api/mensajes/:id/reaccion
-        // Body: { reaccion: emoji }
+        // Body: { reaccion: emoji o null }
         await solicitarAPI(
             `/api/mensajes/${encodeURIComponent(mensaje._id)}/reaccion`,
             {
                 method: "PUT",
-                body: { reaccion: emoji },
+                body: { reaccion: nuevaReaccion },
             },
         );
 
-        // Actualiza el dato local y redibuja únicamente este mensaje
-        mensaje.reaccion = emoji;
+        // Actualiza el dato local con la nueva reacción.
+        // Si nuevaReaccion es null, elimina la reacción.
+        mensaje.reaccion = nuevaReaccion;
 
-        // Reemplaza el mensaje anterior por uno actualizado.
-        // crearMensaje() vuelve a clonar la plantilla con los datos nuevos
-        // (la barra queda cerrada otra vez).
+        // Redibuja únicamente este mensaje.
         contenedor.replaceWith(crearMensaje(mensaje));
     } catch (error) {
         // Si ocurre un error, vuelve a habilitar el botón.
         boton.disabled = false;
+
         // Informa el problema al usuario.
         alert(`No se pudo guardar la reacción: ${error.message}`);
     }
