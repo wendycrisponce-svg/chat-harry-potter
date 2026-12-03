@@ -33,6 +33,7 @@ const perfilSchema = new mongoose.Schema(
       required: [true, "El nombre es obligatorio."],
       trim: true,
       maxlength: [30, "El nombre no puede superar los 30 caracteres."],
+      default: "Paloma Marlowe",
     },
 
     // Descripción o biografía breve.
@@ -42,6 +43,7 @@ const perfilSchema = new mongoose.Schema(
       trim: true,
       default: "",
       maxlength: [100, "La descripción no puede superar los 100 caracteres."],
+      default:   "Hola, soy nueva. Si tardo en responder es que estoy buscando el aula. Las escaleras no paran de moverse...",
     },
 
     // Estado actual mostrado en el perfil.
@@ -61,7 +63,7 @@ const perfilSchema = new mongoose.Schema(
     fotoUrl: {
       type: String,
       trim: true,
-      default: "",
+      default: "ChatApp/assets/foto-perfil-paloma.jpg",
     },
   },
   {
